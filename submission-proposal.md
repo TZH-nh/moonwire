@@ -1,9 +1,10 @@
-# MoonWire 项目申报书（本地草稿）
+# MoonWire 项目申报书
 
 - **项目名称**：MoonWire
 - **版本**：0.1.0
 - **公开 GitHub ID**：`TZH-nh`
-- **项目仓库链接**：https://github.com/TZH-nh/moonwire （默认分支：`main`）
+- **GitHub 仓库链接**：https://github.com/TZH-nh/moonwire （默认分支：`main`；Release：`v0.1.0`）
+- **Mooncakes 包页面**：https://mooncakes.io/docs/TZH-nh/moonwire@0.1.0
 - **材料日期**：2026-11-30
 
 ## 1. 项目简介
@@ -30,5 +31,5 @@
 - **标准与架构参考**：依据 Jason A. Donenfeld《WireGuard: Next Generation Kernel Network Tunnel》白皮书、Noise Protocol Framework（Public Domain）及 RFC 7693 / 7748 / 8439 / 6479 规范独立实现；Sans-IO 状态切分思想参考 Cloudflare `boringtun`（BSD-3-Clause）与 `WireGuard/wireguard-go`（MIT），未复制第三方源码，详见 `THIRD_PARTY_NOTICES.md`。
 
 ## 6. 验证证据与真实开发说明
-- **多后端与独立对照验证**：通过 `wasm-gc`、`wasm`、`js`、`native` 后端测试与 `--deny-warn` 严格检查；通过 Node.js OpenSSL 3.0.16 独立 WireGuard 服务端完成本机真实 UDP 双向握手与 ICMP 加密互通；通过 Wireshark 官方测试集中的 Linux 内核实测 WireGuard 抓包完成 100% 离线认证与解密核验。
-- **开发与维护声明**：仓库保持按真实功能演进的有效 Git 提交记录；开发过程中使用 AI 辅助编码与测试对拍，所有协议状态机、密码实现、边界限制与测试证据均经逐项核实并可一键复现。
+- **多后端、CI 与独立对照验证**：本地及 GitHub Actions（`ubuntu-latest` / `macos-latest` / `windows-latest`）四后端测试与 `--deny-warn` 全通过；`moon add TZH-nh/moonwire@0.1.0` 独立 Registry 消费者四后端通过；经 Node.js OpenSSL 3.0.16 跨进程 UDP 互通及 Wireshark Linux 内核 WireGuard 抓包 100% 离线解密核验。
+- **开发与维护声明**：仓库持续按真实功能演进提交（详见 `main` 分支记录）；开发过程中使用 AI 辅助编码与测试对拍，所有协议状态机、密码实现、边界限制与测试证据均经逐项核实并可复现。

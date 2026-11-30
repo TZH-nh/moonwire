@@ -26,11 +26,18 @@ All checks executed with `--deny-warn` (0 warnings, 0 errors). Library unit test
 | `moon test --target wasm-gc --release` | `wasm-gc` (release) | 17 | 1 | **18 / 18 PASS** |
 | `moon test --target native --release` | `native` (release, MSVC x64) | 17 | 1 | **18 / 18 PASS** |
 
-Independent archive consumer verification (separate module `consumer/smoke` consuming the extracted `_build/publish/TZH-nh-moonwire-0.1.0.zip` archive, not the source working tree):
-- `moon test --target wasm-gc` in `release-local/consumer-smoke`: **1 / 1 PASS**
-- `moon test --target js` in `release-local/consumer-smoke`: **1 / 1 PASS**
+Independent archive & registry consumer verification:
+- **Local Zip Archive Consumer** (`consumer/smoke` consuming extracted `_build/publish/TZH-nh-moonwire-0.1.0.zip`):
+  - `moon test --target wasm-gc`: **1 / 1 PASS**
+  - `moon test --target js`: **1 / 1 PASS**
+- **Published Mooncakes Registry Consumer** (`consumer/registry_smoke` in `_build/consumer-checks/registry-0-1-0`, resolving `"TZH-nh/moonwire@0.1.0"` via `moon add` with no `moon.work` source override):
+  - `moon check --deny-warn`: **PASS**
+  - `moon test --target wasm-gc`: **4 / 4 PASS**
+  - `moon test --target wasm`: **4 / 4 PASS**
+  - `moon test --target js`: **4 / 4 PASS**
+  - `moon test --target native`: **4 / 4 PASS**
 
-GitHub Actions cross-OS verification (`ubuntu-latest`, `macos-latest`, `windows-latest`, running `moon check --deny-warn`, `moon check --deny-warn --target native`, `moon fmt --check`, and `moon test` on `wasm-gc`, `wasm`, `js`, and `native`) is configured in `.github/workflows/ci.yml` and passes on https://github.com/TZH-nh/moonwire/actions .
+GitHub Actions cross-OS verification (`ubuntu-latest`, `macos-latest`, `windows-latest`, running `moon check --deny-warn`, `moon check --deny-warn --target native`, `moon fmt --check`, and `moon test` on `wasm-gc`, `wasm`, `js`, and `native`) passed on frozen `v0.1.0` commit `3299e0e4fc71c7b56bcfc383405078aa3a53599c`: https://github.com/TZH-nh/moonwire/actions/runs/46408857756 .
 
 ---
 
