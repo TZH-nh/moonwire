@@ -5,9 +5,24 @@ import {
   "moonbitlang/core/debug",
   "moonwire/moonwire/crypto",
   "moonwire/moonwire/packet",
+  "moonwire/moonwire/replay",
 }
 
 // Values
+pub const COOKIE_REFRESH_MS : UInt64 = 120_000
+
+pub const KEEPALIVE_TIMEOUT_MS : UInt64 = 10_000
+
+pub const REJECT_AFTER_TIME_MS : UInt64 = 180_000
+
+pub const REKEY_AFTER_MESSAGES : UInt64 = 0xffffffffffff0000
+
+pub const REKEY_AFTER_TIME_MS : UInt64 = 120_000
+
+pub const REKEY_ATTEMPT_TIME_MS : UInt64 = 90_000
+
+pub const REKEY_TIMEOUT_MS : UInt64 = 5_000
+
 pub const TAI64_EPOCH_OFFSET : UInt64 = 0x400000000000000a
 
 pub const WG_CONSTRUCTION_BYTES : Bytes = b"Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
@@ -21,6 +36,8 @@ pub const WG_LABEL_MAC1 : Bytes = b"mac1----"
 pub fn compute_cookie_key(BytesView) -> Bytes
 
 pub fn compute_mac1_key(BytesView) -> Bytes
+
+pub fn consume_cookie_reply(@packet.CookieReply, BytesView, BytesView) -> Bytes raise ProtocolError
 
 pub fn consume_handshake_initiation(@packet.HandshakeInitiation, BytesView) -> ConsumedInitiation raise ProtocolError
 
@@ -74,6 +91,17 @@ pub(all) struct ConsumedInitiation {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct CookieValidator {
+  local_cookie_key : Bytes
+  // private fields
+}
+pub fn CookieValidator::compute_cookie(Self, BytesView, UInt64) -> Bytes
+pub fn CookieValidator::create_cookie_reply(Self, UInt32, BytesView, BytesView, UInt64, explicit_nonce24? : BytesView) -> @packet.CookieReply raise ProtocolError
+pub fn CookieValidator::new(BytesView, BytesView, UInt64) -> Self raise ProtocolError
+pub fn CookieValidator::verify_initiation_mac2(Self, @packet.HandshakeInitiation, BytesView, UInt64) -> Bool
+pub fn CookieValidator::verify_response_mac2(Self, @packet.HandshakeResponse, BytesView, UInt64) -> Bool
+
+#derive(Eq, @debug.Debug)
 pub(all) struct DerivedSessionKeys {
   local_index : UInt32
   remote_index : UInt32
@@ -94,6 +122,22 @@ pub struct InitiatorHandshake {
   last_mac1 : Bytes
 }
 
+pub struct PeerTunnel {
+  local_static_private : Bytes
+  local_static_public : Bytes
+  remote_static_public : Bytes
+  preshared_key : Bytes?
+  persistent_keepalive_ms : UInt64?
+  // private fields
+}
+pub fn PeerTunnel::decapsulate(Self, BytesView, UInt64, under_load? : Bool, cookie_validator? : CookieValidator, peer_endpoint_bytes? : BytesView) -> (TunnelAction, Array[Bytes]) raise ProtocolError
+pub fn PeerTunnel::encapsulate(Self, BytesView, UInt64) -> Array[Bytes] raise ProtocolError
+pub fn PeerTunnel::has_established_session(Self, UInt64) -> Bool
+pub fn PeerTunnel::initiate_handshake(Self, UInt64) -> Bytes raise ProtocolError
+pub fn PeerTunnel::new(BytesView, BytesView, BytesView, initial_index? : UInt32, preshared_key? : BytesView, persistent_keepalive_ms? : UInt64) -> Self raise ProtocolError
+pub fn PeerTunnel::owns_receiver_index(Self, UInt32) -> Bool
+pub fn PeerTunnel::tick(Self, UInt64) -> Array[Bytes] raise ProtocolError
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Tai64n {
   raw : Bytes
@@ -102,6 +146,27 @@ pub fn Tai64n::compare_to(Self, Self) -> Int32
 pub fn Tai64n::from_bytes(BytesView) -> Self raise ProtocolError
 pub fn Tai64n::from_unix(UInt64, UInt32) -> Self
 pub fn Tai64n::is_newer_than(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub struct TransportSession {
+  local_index : UInt32
+  remote_index : UInt32
+  send_key : Bytes
+  recv_key : Bytes
+  is_initiator : Bool
+  created_ms : UInt64
+  mut send_counter : UInt64
+  replay : @replay.ReplayWindow
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TunnelAction {
+  NoOp
+  SendWirePacket(Bytes)
+  DeliverInnerPacket(inner_ip~ : Bytes, response_wire~ : Bytes?)
+  ReceivedKeepalive(response_wire~ : Bytes?)
+  HandshakeCompleted(response_wire~ : Bytes?)
+}
 
 // Type aliases
 

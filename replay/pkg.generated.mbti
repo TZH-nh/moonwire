@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/replay"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const REJECT_AFTER_MESSAGES : UInt64 = 0xffffffffffffdfff
+
+pub const WINDOW_SIZE : UInt64 = 2048
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct ReplayWindow {
+  // private fields
+}
+pub fn ReplayWindow::accept(Self, UInt64) -> Bool
+pub fn ReplayWindow::check(Self, UInt64) -> Bool
+pub fn ReplayWindow::highest_counter(Self) -> UInt64?
+pub fn ReplayWindow::new() -> Self
+pub fn ReplayWindow::reset(Self) -> Unit
+
+// Type aliases
+
+// Traits
