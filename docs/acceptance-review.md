@@ -2,8 +2,8 @@
 
 - **材料日期**：2026-11-30
 - **适用赛期**：待按用户拟投递的具体月度/季度赛期核对（本地未预设绑定特定月份报名表单）
-- **项目与版本**：`MoonWire` `0.1.0`（本地占位模块名 `moonwire/moonwire`，默认分支 `main`）
-- **目标账号**：GitHub 账号与 Mooncakes namespace 均 `<待用户指定>`（遵循本机约定，不沿用任何历史账号）
+- **项目与版本**：`MoonWire` `0.1.0`（模块名 `TZH-nh/moonwire`，默认分支 `main`）
+- **目标账号**：GitHub 仓库 `TZH-nh/moonwire`（由用户明确指定 `https://github.com/TZH-nh`）
 
 ## 1. 规则来源与标准边界说明
 - **参考赛事公开信息**：MoonBit Hackathon 2026 主页（https://moonbitlang.github.io/Hackathon2026/ ，2026-11-29 检索），通用要求包含公开仓库持续有效开发、MoonBit 为主实现、清晰 README、可运行示例、必要自动化测试及开源许可合规。

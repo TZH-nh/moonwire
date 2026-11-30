@@ -2,8 +2,8 @@
 
 - **项目名称**：MoonWire
 - **版本**：0.1.0
-- **公开 GitHub ID**：`<待指定>`
-- **项目仓库链接**：`<待指定公开 GitHub 仓库 URL>`（默认分支：`main`）
+- **公开 GitHub ID**：`TZH-nh`
+- **项目仓库链接**：https://github.com/TZH-nh/moonwire （默认分支：`main`）
 - **材料日期**：2026-11-30
 
 ## 1. 项目简介

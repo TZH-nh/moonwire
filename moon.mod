@@ -1,10 +1,10 @@
-name = "moonwire/moonwire"
+name = "TZH-nh/moonwire"
 
 version = "0.1.0"
 
 readme = "README.mbt.md"
 
-repository = ""
+repository = "https://github.com/TZH-nh/moonwire"
 
 license = "Apache-2.0"
 

@@ -1,4 +1,4 @@
 import {
-  "moonwire/moonwire/crypto",
-  "moonwire/moonwire/routing",
+  "TZH-nh/moonwire/crypto",
+  "TZH-nh/moonwire/routing",
 }

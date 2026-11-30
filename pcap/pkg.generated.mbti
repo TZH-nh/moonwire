@@ -1,9 +1,9 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonwire/moonwire/pcap"
+package "TZH-nh/moonwire/pcap"
 
 import {
+  "TZH-nh/moonwire/packet",
   "moonbitlang/core/debug",
-  "moonwire/moonwire/packet",
 }
 
 // Values

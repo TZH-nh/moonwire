@@ -16,14 +16,14 @@
 
 | Package | Targets | Responsibility |
 |---|---|---|
-| `moonwire/moonwire` | `wasm-gc`, `wasm`, `js`, `native` | Public facade re-exporting core types and high-level helpers |
-| `moonwire/moonwire/crypto` | All targets | `X25519`, `ChaCha20-Poly1305`, `XChaCha20-Poly1305`, `BLAKE2s`, `HKDF`, `SipHash-2-4`, Hex/Base64 |
-| `moonwire/moonwire/packet` | All targets | WireGuard Type 1–4 codecs, 16-byte block padding, IPv4/IPv6 header trimming, ICMPv4 Echo builder |
-| `moonwire/moonwire/replay` | All targets | Two-phase RFC 6479 2048-packet sliding anti-replay window |
-| `moonwire/moonwire/routing` | All targets | IPv4/IPv6 CIDR radix trie (LPM, reverse-path source check, route overlap/shadow detector) |
-| `moonwire/moonwire/config` | All targets | `wg` / `wg-quick` INI parser and multi-peer static security/routing auditor |
-| `moonwire/moonwire/pcap` | All targets | Libpcap reader/writer and Wireshark `wg.keylog_file` / session-key trace decryptor |
-| `moonwire/moonwire/cmd/moonwire` | `native` | CLI tool (`genkey`, `pubkey`, `check-config`, `inspect-pcap`, `udp-demo`, `udp-client`) |
+| `TZH-nh/moonwire` | `wasm-gc`, `wasm`, `js`, `native` | Public facade re-exporting core types and high-level helpers |
+| `TZH-nh/moonwire/crypto` | All targets | `X25519`, `ChaCha20-Poly1305`, `XChaCha20-Poly1305`, `BLAKE2s`, `HKDF`, `SipHash-2-4`, Hex/Base64 |
+| `TZH-nh/moonwire/packet` | All targets | WireGuard Type 1–4 codecs, 16-byte block padding, IPv4/IPv6 header trimming, ICMPv4 Echo builder |
+| `TZH-nh/moonwire/replay` | All targets | Two-phase RFC 6479 2048-packet sliding anti-replay window |
+| `TZH-nh/moonwire/routing` | All targets | IPv4/IPv6 CIDR radix trie (LPM, reverse-path source check, route overlap/shadow detector) |
+| `TZH-nh/moonwire/config` | All targets | `wg` / `wg-quick` INI parser and multi-peer static security/routing auditor |
+| `TZH-nh/moonwire/pcap` | All targets | Libpcap reader/writer and Wireshark `wg.keylog_file` / session-key trace decryptor |
+| `TZH-nh/moonwire/cmd/moonwire` | `native` | CLI tool (`genkey`, `pubkey`, `check-config`, `inspect-pcap`, `udp-demo`, `udp-client`) |
 
 > **Scope & Platform Boundary**: `MoonWire` intentionally decouples the WireGuard protocol state machine from OS kernel virtual NIC drivers (`wintun.dll` on Windows or `/dev/net/tun` on Linux) and does not execute `wg-quick` shell hooks (`PostUp`/`PostDown`).
 

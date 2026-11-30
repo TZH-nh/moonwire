@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonwire/moonwire/replay"
+package "TZH-nh/moonwire/replay"
 
 import {
   "moonbitlang/core/debug",

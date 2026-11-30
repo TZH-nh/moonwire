@@ -1,14 +1,14 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonwire/moonwire"
+package "TZH-nh/moonwire"
 
 import {
-  "moonwire/moonwire/config",
-  "moonwire/moonwire/crypto",
-  "moonwire/moonwire/packet",
-  "moonwire/moonwire/pcap",
-  "moonwire/moonwire/protocol",
-  "moonwire/moonwire/replay",
-  "moonwire/moonwire/routing",
+  "TZH-nh/moonwire/config",
+  "TZH-nh/moonwire/crypto",
+  "TZH-nh/moonwire/packet",
+  "TZH-nh/moonwire/pcap",
+  "TZH-nh/moonwire/protocol",
+  "TZH-nh/moonwire/replay",
+  "TZH-nh/moonwire/routing",
 }
 
 // Values

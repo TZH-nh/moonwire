@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonwire/moonwire/packet"
+package "TZH-nh/moonwire/packet"
 
 import {
   "moonbitlang/core/debug",

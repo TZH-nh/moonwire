@@ -1,12 +1,12 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonwire/moonwire/protocol"
+package "TZH-nh/moonwire/protocol"
 
 import {
+  "TZH-nh/moonwire/crypto",
+  "TZH-nh/moonwire/packet",
+  "TZH-nh/moonwire/replay",
+  "TZH-nh/moonwire/routing",
   "moonbitlang/core/debug",
-  "moonwire/moonwire/crypto",
-  "moonwire/moonwire/packet",
-  "moonwire/moonwire/replay",
-  "moonwire/moonwire/routing",
 }
 
 // Values

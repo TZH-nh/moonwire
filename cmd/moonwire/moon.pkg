@@ -4,13 +4,13 @@ import {
   "moonbitlang/async/io",
   "moonbitlang/async/socket",
   "moonbitlang/core/env",
-  "moonwire/moonwire" @lib,
-  "moonwire/moonwire/config",
-  "moonwire/moonwire/crypto",
-  "moonwire/moonwire/packet",
-  "moonwire/moonwire/pcap",
-  "moonwire/moonwire/protocol",
-  "moonwire/moonwire/routing",
+  "TZH-nh/moonwire" @lib,
+  "TZH-nh/moonwire/config",
+  "TZH-nh/moonwire/crypto",
+  "TZH-nh/moonwire/packet",
+  "TZH-nh/moonwire/pcap",
+  "TZH-nh/moonwire/protocol",
+  "TZH-nh/moonwire/routing",
 }
 
 supported_targets = "native"

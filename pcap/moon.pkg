@@ -1,5 +1,5 @@
 import {
-  "moonwire/moonwire/crypto",
-  "moonwire/moonwire/packet",
-  "moonwire/moonwire/protocol",
+  "TZH-nh/moonwire/crypto",
+  "TZH-nh/moonwire/packet",
+  "TZH-nh/moonwire/protocol",
 }

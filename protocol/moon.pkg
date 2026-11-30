@@ -1,6 +1,6 @@
 import {
-  "moonwire/moonwire/crypto",
-  "moonwire/moonwire/packet",
-  "moonwire/moonwire/replay",
-  "moonwire/moonwire/routing",
+  "TZH-nh/moonwire/crypto",
+  "TZH-nh/moonwire/packet",
+  "TZH-nh/moonwire/replay",
+  "TZH-nh/moonwire/routing",
 }

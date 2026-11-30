@@ -1,7 +1,7 @@
 # MoonWire 立项调研与工程设计方案 (`project-proposal.md`)
 
 - **项目名称**：`MoonWire`
-- **模块标识（本地开发占位）**：`moonwire/moonwire`（正式发布前按目标 GitHub / Mooncakes 账号更新）
+- **模块标识**：`TZH-nh/moonwire`（GitHub 仓库：https://github.com/TZH-nh/moonwire ）
 - **项目类型**：协议规范参考实现（100% 纯 MoonBit Sans-IO 核心 + Native 零特权 UDP 互通与离线抓包审计 CLI）
 - **开源许可**：Apache-2.0（见 [LICENSE](./LICENSE) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）
 - **调研核对日期**：2026-11-30
@@ -27,15 +27,15 @@ Linux 内核态 WireGuard 依赖 `root` / `CAP_NET_ADMIN` 权限与系统级虚�
 
 | 包路径 | 目标后端 | 核心职责 |
 |---|---|---|
-| `moonwire/moonwire` (根包) | `native`, `wasm-gc`, `wasm`, `js` | 统一公开门面（Facade），导出常用类型与高层 API |
-| `moonwire/moonwire/crypto` | 全后端 | 自包含纯 MoonBit 实现 `BLAKE2s`（含 Keyed/HMAC/HKDF）、`ChaCha20-Poly1305`、`XChaCha20-Poly1305`、`X25519`、`SipHash-2-4` 与 WireGuard Base64/Hex 密钥编码 |
-| `moonwire/moonwire/packet` | 全后端 | WireGuard 4 类报文（Initiation 148B / Response 92B / CookieReply 64B / TransportData）安全编解码，及内层 IPv4/IPv6/ICMPv4/UDP 包头解析、构造与校验和计算 |
-| `moonwire/moonwire/replay` | 全后端 | RFC 6479 滑动位图防重放窗口（容忍乱序、拒绝重复与过旧序号） |
-| `moonwire/moonwire/routing` | 全后端 | IPv4（32-bit）/ IPv6（128-bit）最长前缀匹配基数树（Cryptokey Routing）、反向源地址校验与网段遮蔽冲突检测 |
-| `moonwire/moonwire/config` | 全后端 | `wg` / `wg-quick` INI 配置解析、规范化导出与多节点拓扑静态审计 |
-| `moonwire/moonwire/protocol` | 全后端 | `Noise_IKpsk2` 握手状态机、`TAI64N` 时间戳、`CookieGenerator`/`CookieValidator`、会话槽位（Current/Previous/Next）轮换定时器及多 Peer Sans-IO `Device`/`PeerTunnel` 引擎 |
-| `moonwire/moonwire/pcap` | 全后端 | 标准 Libpcap 读写器、UDP/Ethernet/Linux SLL/Loopback 链路层剥离、Wireshark WireGuard keylog 解析与离线报文解密器 |
-| `moonwire/moonwire/cmd/moonwire` | `native` | 命令行工具：`genkey`、`pubkey`、`check-config`、`inspect-pcap`、`demo-tunnel`（含 Windows `127.0.0.1` 真实 UDP 回路互通与 `.pcap`+`.keys` 导出） |
+| `TZH-nh/moonwire` (根包) | `native`, `wasm-gc`, `wasm`, `js` | 统一公开门面（Facade），导出常用类型与高层 API |
+| `TZH-nh/moonwire/crypto` | 全后端 | 自包含纯 MoonBit 实现 `BLAKE2s`（含 Keyed/HMAC/HKDF）、`ChaCha20-Poly1305`、`XChaCha20-Poly1305`、`X25519`、`SipHash-2-4` 与 WireGuard Base64/Hex 密钥编码 |
+| `TZH-nh/moonwire/packet` | 全后端 | WireGuard 4 类报文（Initiation 148B / Response 92B / CookieReply 64B / TransportData）安全编解码，及内层 IPv4/IPv6/ICMPv4/UDP 包头解析、构造与校验和计算 |
+| `TZH-nh/moonwire/replay` | 全后端 | RFC 6479 滑动位图防重放窗口（容忍乱序、拒绝重复与过旧序号） |
+| `TZH-nh/moonwire/routing` | 全后端 | IPv4（32-bit）/ IPv6（128-bit）最长前缀匹配基数树（Cryptokey Routing）、反向源地址校验与网段遮蔽冲突检测 |
+| `TZH-nh/moonwire/config` | 全后端 | `wg` / `wg-quick` INI 配置解析、规范化导出与多节点拓扑静态审计 |
+| `TZH-nh/moonwire/protocol` | 全后端 | `Noise_IKpsk2` 握手状态机、`TAI64N` 时间戳、`CookieGenerator`/`CookieValidator`、会话槽位（Current/Previous/Next）轮换定时器及多 Peer Sans-IO `Device`/`PeerTunnel` 引擎 |
+| `TZH-nh/moonwire/pcap` | 全后端 | 标准 Libpcap 读写器、UDP/Ethernet/Linux SLL/Loopback 链路层剥离、Wireshark WireGuard keylog 解析与离线报文解密器 |
+| `TZH-nh/moonwire/cmd/moonwire` | `native` | 命令行工具：`genkey`、`pubkey`、`check-config`、`inspect-pcap`、`udp-demo`、`udp-client` |
 
 **明确排除边界**：
 - 不绑定操作系统内核虚拟网卡（不包含 Windows `wintun.dll` 驱动调用或 Linux `/dev/net/tun` `ioctl` 封装），不宣称未在无 Linux 服务器条件下实测过的内核 TUN 挂载能力；
