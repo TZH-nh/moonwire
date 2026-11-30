@@ -10,7 +10,7 @@
 
 ## 本地包归档与独立消费者验证记录
 
-1. **归档构建**：执行 `moon package` 生成 `_build/publish/moonwire-moonwire-0.1.0.zip`。
+1. **归档构建**：执行 `moon package` 生成 `_build/publish/moonwire-moonwire-0.1.0.zip`（解压核对实际包含 **62** 个公开分发文件）。
 2. **分发边界核查**：
    - `.gitignore` 与 `.moonignore` 同步排除 `/release-local/`、`/_build/`、`/.mooncakes/`、`/.repos/`、`/.git/`、`/.github/` 等私有与构建目录；
    - `.moonignore` 额外排除申报草稿 `/submission-proposal.md`；
