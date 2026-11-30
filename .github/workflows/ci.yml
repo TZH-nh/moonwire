@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check:
+    name: check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@v1
+
+      - name: Toolchain version
+        run: moon version --all
+
+      - name: Update registry
+        run: moon update
+
+      - name: Typecheck with deny-warn
+        run: moon check --deny-warn
+
+      - name: Format check
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: Test across targets
+        run: |
+          moon test --target wasm-gc
+          moon test --target js
+          moon test --target native

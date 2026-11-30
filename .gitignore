@@ -1,0 +1,18 @@
+# Local private & build directories (never commit or distribute)
+/release-local/
+/research/
+/demo-output/
+/output/preview/
+/_build/
+/target/
+/.mooncakes/
+/.repos/
+/.moon/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

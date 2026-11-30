@@ -1,0 +1,5 @@
+import {
+  "moonwire/moonwire" @lib,
+}
+
+pkgtype(kind: "executable")
