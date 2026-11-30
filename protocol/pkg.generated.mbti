@@ -1,0 +1,108 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/protocol"
+
+import {
+  "moonbitlang/core/debug",
+  "moonwire/moonwire/crypto",
+  "moonwire/moonwire/packet",
+}
+
+// Values
+pub const TAI64_EPOCH_OFFSET : UInt64 = 0x400000000000000a
+
+pub const WG_CONSTRUCTION_BYTES : Bytes = b"Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
+
+pub const WG_IDENTIFIER_BYTES : Bytes = b"WireGuard v1 zx2c4 Jason@zx2c4.com"
+
+pub const WG_LABEL_COOKIE : Bytes = b"cookie--"
+
+pub const WG_LABEL_MAC1 : Bytes = b"mac1----"
+
+pub fn compute_cookie_key(BytesView) -> Bytes
+
+pub fn compute_mac1_key(BytesView) -> Bytes
+
+pub fn consume_handshake_initiation(@packet.HandshakeInitiation, BytesView) -> ConsumedInitiation raise ProtocolError
+
+pub fn consume_handshake_response(InitiatorHandshake, @packet.HandshakeResponse) -> DerivedSessionKeys raise ProtocolError
+
+pub fn create_handshake_initiation(BytesView, BytesView, BytesView, UInt32, Tai64n, preshared_key? : BytesView, cookie? : BytesView) -> (@packet.HandshakeInitiation, InitiatorHandshake) raise ProtocolError
+
+pub fn create_handshake_response(ConsumedInitiation, BytesView, UInt32, preshared_key? : BytesView, cookie? : BytesView) -> (@packet.HandshakeResponse, DerivedSessionKeys) raise ProtocolError
+
+pub fn initial_noise_state() -> (Bytes, Bytes)
+
+pub fn open_transport_packet(BytesView, @packet.TransportData) -> Bytes raise ProtocolError
+
+pub fn seal_transport_packet(UInt32, BytesView, UInt64, BytesView) -> @packet.TransportData raise ProtocolError
+
+pub fn verify_initiation_mac1(@packet.HandshakeInitiation, BytesView) -> Bool
+
+pub fn verify_response_mac1(@packet.HandshakeResponse, BytesView) -> Bool
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror ProtocolError {
+  InvalidKeyLength(field~ : String, actual~ : Int32)
+  InvalidMac1
+  InvalidMac2
+  CookieRequired
+  HandshakeDecryptionFailed(stage~ : String)
+  UnknownPeer(Bytes)
+  ReplayedOrStaleTimestamp
+  UnexpectedHandshakeResponse(UInt32)
+  MalformedTimestamp
+  Crypto(@crypto.CryptoError)
+  Packet(@packet.PacketError)
+  NoActiveSession
+  UnknownReceiverIndex(UInt32)
+  ReplayedOrTooOldPacket(UInt64)
+  CounterExhausted
+  InvalidSourceIp(@packet.IpAddr)
+  UnroutableDestination(@packet.IpAddr)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ConsumedInitiation {
+  initiator_static_public : Bytes
+  initiator_ephemeral_public : Bytes
+  initiator_index : UInt32
+  timestamp : Tai64n
+  chaining_key : Bytes
+  hash : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DerivedSessionKeys {
+  local_index : UInt32
+  remote_index : UInt32
+  send_key : Bytes
+  recv_key : Bytes
+  is_initiator : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub struct InitiatorHandshake {
+  local_index : UInt32
+  local_static_private : Bytes
+  remote_static_public : Bytes
+  ephemeral_private : Bytes
+  preshared_key : Bytes
+  chaining_key : Bytes
+  hash : Bytes
+  last_mac1 : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Tai64n {
+  raw : Bytes
+}
+pub fn Tai64n::compare_to(Self, Self) -> Int32
+pub fn Tai64n::from_bytes(BytesView) -> Self raise ProtocolError
+pub fn Tai64n::from_unix(UInt64, UInt32) -> Self
+pub fn Tai64n::is_newer_than(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits

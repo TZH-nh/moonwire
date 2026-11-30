@@ -1,0 +1,131 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/packet"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const AEAD_TAG_LEN : Int32 = 16
+
+pub const COOKIE_REPLY_LEN : Int32 = 64
+
+pub const HANDSHAKE_INITIATION_LEN : Int32 = 148
+
+pub const HANDSHAKE_RESPONSE_LEN : Int32 = 92
+
+pub const MSG_COOKIE_REPLY : Byte = b'\x03'
+
+pub const MSG_HANDSHAKE_INITIATION : Byte = b'\x01'
+
+pub const MSG_HANDSHAKE_RESPONSE : Byte = b'\x02'
+
+pub const MSG_TRANSPORT_DATA : Byte = b'\x04'
+
+pub const TRANSPORT_HEADER_LEN : Int32 = 16
+
+pub fn build_ipv4_icmp_echo(UInt32, UInt32, Int32, Int32, BytesView, is_reply? : Bool) -> Bytes
+
+pub fn describe_inner_ip(BytesView) -> String
+
+pub fn inspect_and_trim_inner_ip(BytesView) -> InnerIpInfo raise PacketError
+
+pub fn internet_checksum(BytesView) -> Int32
+
+pub fn ipv4(Byte, Byte, Byte, Byte) -> IpAddr
+
+pub fn ipv6_from_bytes(BytesView) -> IpAddr raise PacketError
+
+pub fn pad_inner_packet(BytesView) -> Bytes
+
+pub fn parse_ip_addr(StringView) -> IpAddr raise PacketError
+
+pub fn parse_wire_packet(BytesView, strict_reserved? : Bool) -> WirePacket raise PacketError
+
+pub fn read_u16_be(BytesView, Int32) -> Int32
+
+pub fn write_u16_be(FixedArray[Byte], Int32, Int32) -> Unit
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PacketError {
+  EmptyPacket
+  UnknownMessageType(Byte)
+  InvalidPacketLength(msg_type~ : Byte, expected~ : Int32, actual~ : Int32)
+  NonZeroReservedBytes
+  InvalidFieldLength(field~ : String, expected~ : Int32, actual~ : Int32)
+  InvalidInnerIpPacket(String)
+  InvalidIpAddress(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CookieReply {
+  receiver_index : UInt32
+  nonce : Bytes
+  encrypted_cookie : Bytes
+}
+pub fn CookieReply::encode(Self) -> Bytes raise PacketError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HandshakeInitiation {
+  sender_index : UInt32
+  unencrypted_ephemeral : Bytes
+  encrypted_static : Bytes
+  encrypted_timestamp : Bytes
+  mac1 : Bytes
+  mac2 : Bytes
+}
+pub fn HandshakeInitiation::encode(Self) -> Bytes raise PacketError
+pub fn HandshakeInitiation::encode_prefix_for_mac1(UInt32, BytesView, BytesView, BytesView) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HandshakeResponse {
+  sender_index : UInt32
+  receiver_index : UInt32
+  unencrypted_ephemeral : Bytes
+  encrypted_nothing : Bytes
+  mac1 : Bytes
+  mac2 : Bytes
+}
+pub fn HandshakeResponse::encode(Self) -> Bytes raise PacketError
+pub fn HandshakeResponse::encode_prefix_for_mac1(UInt32, UInt32, BytesView, BytesView) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InnerIpInfo {
+  version : Int32
+  src : IpAddr
+  dst : IpAddr
+  next_proto : Byte
+  total_len : Int32
+  trimmed_packet : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IpAddr {
+  V4(UInt32)
+  V6(Bytes)
+}
+pub fn IpAddr::to_text(Self) -> String
+pub impl Show for IpAddr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TransportData {
+  receiver_index : UInt32
+  counter : UInt64
+  encrypted_packet : Bytes
+}
+pub fn TransportData::encode(Self) -> Bytes raise PacketError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WirePacket {
+  Initiation(HandshakeInitiation)
+  Response(HandshakeResponse)
+  Cookie(CookieReply)
+  Transport(TransportData)
+}
+pub fn WirePacket::encode(Self) -> Bytes raise PacketError
+
+// Type aliases
+
+// Traits
