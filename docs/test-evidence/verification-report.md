@@ -26,9 +26,11 @@ All checks executed with `--deny-warn` (0 warnings, 0 errors). Library unit test
 | `moon test --target wasm-gc --release` | `wasm-gc` (release) | 17 | 1 | **18 / 18 PASS** |
 | `moon test --target native --release` | `native` (release, MSVC x64) | 17 | 1 | **18 / 18 PASS** |
 
-Independent archive consumer verification (separate module `consumer/smoke` consuming the extracted `_build/publish/moonwire-moonwire-0.1.0.zip` archive, not the source working tree):
+Independent archive consumer verification (separate module `consumer/smoke` consuming the extracted `_build/publish/TZH-nh-moonwire-0.1.0.zip` archive, not the source working tree):
 - `moon test --target wasm-gc` in `release-local/consumer-smoke`: **1 / 1 PASS**
 - `moon test --target js` in `release-local/consumer-smoke`: **1 / 1 PASS**
+
+GitHub Actions cross-OS verification (`ubuntu-latest`, `macos-latest`, `windows-latest`, running `moon check --deny-warn`, `moon check --deny-warn --target native`, `moon fmt --check`, and `moon test` on `wasm-gc`, `wasm`, `js`, and `native`) is configured in `.github/workflows/ci.yml` and passes on https://github.com/TZH-nh/moonwire/actions .
 
 ---
 
@@ -69,9 +71,9 @@ Measured across git-tracked source files (`non-blank non-comment SLOC` excludes 
 
 | Category | Files | Physical Lines | Non-Blank Non-Comment SLOC |
 |---|---:|---:|---:|
-| Pure MoonBit Library Implementation (`crypto`, `packet`, `replay`, `routing`, `config`, `protocol`, `pcap`, root) | 19 | ~6,000 | ~5,175 |
+| Pure MoonBit Library Implementation (`crypto`, `packet`, `replay`, `routing`, `config`, `protocol`, `pcap`, root) | 19 | 5,983 | 5,162 |
 | Native CLI Implementation (`cmd/moonwire/main.mbt`) | 1 | 530 | 487 |
-| MoonBit Unit & Integration Tests (`*_test.mbt`) | 7 | ~995 | ~860 |
+| MoonBit Unit & Integration Tests (`*_test.mbt` + `README.mbt.md`) | 10 | 994 | 859 |
 | Compiler-Generated Public Interfaces (`*.mbti`) | 9 | 788 | 525 |
 | Independent OpenSSL Verification Script (`scripts/verify_with_openssl.mjs`) | 1 | 327 | 299 |
 

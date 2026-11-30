@@ -22,6 +22,7 @@
 | `TZH-nh/moonwire/replay` | All targets | Two-phase RFC 6479 2048-packet sliding anti-replay window |
 | `TZH-nh/moonwire/routing` | All targets | IPv4/IPv6 CIDR radix trie (LPM, reverse-path source check, route overlap/shadow detector) |
 | `TZH-nh/moonwire/config` | All targets | `wg` / `wg-quick` INI parser and multi-peer static security/routing auditor |
+| `TZH-nh/moonwire/protocol` | All targets | `Noise_IKpsk2` handshake, `TAI64N`, `Cookie Reply` DoS challenge, 3-slot session timers, multi-peer `Device` |
 | `TZH-nh/moonwire/pcap` | All targets | Libpcap reader/writer and Wireshark `wg.keylog_file` / session-key trace decryptor |
 | `TZH-nh/moonwire/cmd/moonwire` | `native` | CLI tool (`genkey`, `pubkey`, `check-config`, `inspect-pcap`, `udp-demo`, `udp-client`) |
 
@@ -100,7 +101,7 @@ moon run cmd/moonwire --target native -- check-config fixtures/sample-audit-issu
 moon run cmd/moonwire --target native -- inspect-pcap fixtures/openssl-wg-session.pcap --keylog fixtures/openssl-wg-session.keys
 
 # 3. Run a live Windows localhost UDP tunnel (with DoS CookieReply challenge + 3 ICMP roundtrips)
-moon run cmd/moonwire --target native -- udp-demo --export-pcap release-local/demo.pcap --export-keys release-local/demo.keys
+moon run cmd/moonwire --target native -- udp-demo --export-pcap _build/demo.pcap --export-keys _build/demo.keys
 
 # 4. Cross-verify live UDP interoperability against an independent OpenSSL 3.0.x WireGuard responder
 node scripts/verify_with_openssl.mjs interop _build/native/debug/build/cmd/moonwire/moonwire.exe
