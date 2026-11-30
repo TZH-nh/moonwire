@@ -63,7 +63,7 @@ pub fn parse_cidr_detailed(
     }
   }
   if slash <= 0 || slash + 1 >= text.length() {
-    raise RoutingError::MissingPrefixLength(text.to_string())
+    raise RoutingError::MissingPrefixLength(text.to_owned())
   }
   let ip_part = text[:slash]
   let len_part = text[slash + 1:]
@@ -141,7 +141,7 @@ pub fn[V] RoutingTable::new() -> RoutingTable[V] {
 
 ///|
 fn v4_bit(addr : UInt32, depth : Int32) -> Int32 {
-  ((addr >> (31 - depth)) & 1U).to_int()
+  ((addr >> (31 - depth)) & 1U).reinterpret_as_int()
 }
 
 ///|

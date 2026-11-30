@@ -281,7 +281,7 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
         if section == "" {
           raise ConfigError::KeyOutsideSection(
             line=line_no,
-            key=cleaned.to_string(),
+            key=cleaned.to_owned(),
           )
         }
         let mut eq_idx = -1
@@ -310,10 +310,10 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
                   _ =>
                     raise ConfigError::InvalidCidr(
                       line=line_no,
-                      value=item.to_string(),
+                      value=item.to_owned(),
                     )
                 }
-                iface_addrs.push(item.to_string())
+                iface_addrs.push(item.to_owned())
               }
             "listenport" =>
               match parse_uint_range(val, 0, 65535) {
@@ -321,7 +321,7 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
                 None =>
                   raise ConfigError::InvalidPort(
                     line=line_no,
-                    value=val.to_string(),
+                    value=val.to_owned(),
                   )
               }
             "mtu" =>
@@ -330,21 +330,21 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
                 None =>
                   raise ConfigError::InvalidMtu(
                     line=line_no,
-                    value=val.to_string(),
+                    value=val.to_owned(),
                   )
               }
             "dns" =>
               for item in split_csv(val) {
-                iface_dns.push(item.to_string())
+                iface_dns.push(item.to_owned())
               }
             "table" | "fwmark" | "saveconfig" => ()
             "preup" | "postup" | "predown" | "postdown" =>
-              iface_hooks.push((key_raw.to_string(), val.to_string()))
+              iface_hooks.push((key_raw.to_owned(), val.to_owned()))
             _ =>
               raise ConfigError::UnknownKey(
                 line=line_no,
                 section="Interface",
-                key=key_raw.to_string(),
+                key=key_raw.to_owned(),
               )
           }
         } else {
@@ -359,11 +359,11 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
                   _ =>
                     raise ConfigError::InvalidCidr(
                       line=line_no,
-                      value=item.to_string(),
+                      value=item.to_owned(),
                     )
                 }
                 peer_allowed.push(cidr)
-                peer_raw_allowed.push((item.to_string(), had_host_bits))
+                peer_raw_allowed.push((item.to_owned(), had_host_bits))
               }
             "endpoint" =>
               if val.length() == 0 {
@@ -372,7 +372,7 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
                   message="empty Endpoint",
                 )
               } else {
-                peer_endpoint = Some(val.to_string())
+                peer_endpoint = Some(val.to_owned())
               }
             "persistentkeepalive" =>
               if ascii_lower(val) == "off" {
@@ -383,7 +383,7 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
                   None =>
                     raise ConfigError::InvalidKeepalive(
                       line=line_no,
-                      value=val.to_string(),
+                      value=val.to_owned(),
                     )
                 }
               }
@@ -391,7 +391,7 @@ pub fn parse_wg_config(content : StringView) -> WgConfig raise ConfigError {
               raise ConfigError::UnknownKey(
                 line=line_no,
                 section="Peer",
-                key=key_raw.to_string(),
+                key=key_raw.to_owned(),
               )
           }
         }
