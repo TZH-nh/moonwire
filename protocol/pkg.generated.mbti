@@ -6,6 +6,7 @@ import {
   "moonwire/moonwire/crypto",
   "moonwire/moonwire/packet",
   "moonwire/moonwire/replay",
+  "moonwire/moonwire/routing",
 }
 
 // Values
@@ -109,6 +110,20 @@ pub(all) struct DerivedSessionKeys {
   recv_key : Bytes
   is_initiator : Bool
 }
+
+pub struct Device {
+  local_static_private : Bytes
+  local_static_public : Bytes
+  cookies : CookieValidator
+  routing : @routing.RoutingTable[Int32]
+  peers : Array[PeerTunnel]
+  // private fields
+}
+pub fn Device::add_peer(Self, BytesView, Array[@routing.Cidr], preshared_key? : BytesView, persistent_keepalive_ms? : UInt64) -> Int32 raise ProtocolError
+pub fn Device::new(BytesView, BytesView, UInt64) -> Self raise ProtocolError
+pub fn Device::receive_wire(Self, BytesView, UInt64, under_load? : Bool, peer_endpoint_bytes? : BytesView) -> (Int32, TunnelAction, Array[Bytes]) raise ProtocolError
+pub fn Device::route_and_encapsulate(Self, BytesView, UInt64) -> (Int32, Array[Bytes]) raise ProtocolError
+pub fn Device::tick_all(Self, UInt64) -> Array[(Int32, Bytes)] raise ProtocolError
 
 #derive(Eq, @debug.Debug)
 pub struct InitiatorHandshake {

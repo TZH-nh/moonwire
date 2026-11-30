@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/config"
+
+import {
+  "moonbitlang/core/debug",
+  "moonwire/moonwire/routing",
+}
+
+// Values
+pub fn audit_wg_config(WgConfig) -> AuditReport
+
+pub fn parse_wg_config(StringView) -> WgConfig raise ConfigError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror ConfigError {
+  SyntaxError(line~ : Int32, message~ : String)
+  UnknownSection(line~ : Int32, section~ : String)
+  KeyOutsideSection(line~ : Int32, key~ : String)
+  UnknownKey(line~ : Int32, section~ : String, key~ : String)
+  MissingRequiredField(section~ : String, field~ : String)
+  InvalidKeyMaterial(line~ : Int32, field~ : String, reason~ : String)
+  InvalidPort(line~ : Int32, value~ : String)
+  InvalidKeepalive(line~ : Int32, value~ : String)
+  InvalidMtu(line~ : Int32, value~ : String)
+  InvalidCidr(line~ : Int32, value~ : String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AuditFinding {
+  severity : AuditSeverity
+  code : String
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AuditReport {
+  interface_public_key_b64 : String
+  peer_count : Int32
+  findings : Array[AuditFinding]
+}
+pub fn AuditReport::format_text(Self) -> String
+pub fn AuditReport::has_errors(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AuditSeverity {
+  Error
+  Warning
+  Info
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InterfaceConfig {
+  private_key : Bytes
+  public_key : Bytes
+  addresses : Array[String]
+  listen_port : Int32?
+  mtu : Int32?
+  dns : Array[String]
+  hooks : Array[(String, String)]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PeerConfig {
+  public_key : Bytes
+  preshared_key : Bytes?
+  allowed_ips : Array[@routing.Cidr]
+  raw_allowed_ips : Array[(String, Bool)]
+  endpoint : String?
+  persistent_keepalive : Int32?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WgConfig {
+  iface : InterfaceConfig
+  peers : Array[PeerConfig]
+}
+
+// Type aliases
+
+// Traits

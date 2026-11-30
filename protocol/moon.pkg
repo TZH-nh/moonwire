@@ -2,4 +2,5 @@ import {
   "moonwire/moonwire/crypto",
   "moonwire/moonwire/packet",
   "moonwire/moonwire/replay",
+  "moonwire/moonwire/routing",
 }

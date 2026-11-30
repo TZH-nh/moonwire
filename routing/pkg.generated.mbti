@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/routing"
+
+import {
+  "moonbitlang/core/debug",
+  "moonwire/moonwire/packet",
+}
+
+// Values
+pub fn analyze_overlaps(Array[(String, Array[Cidr])]) -> Array[RouteOverlapFinding]
+
+pub fn parse_cidr(StringView) -> Cidr raise RoutingError
+
+pub fn parse_cidr_detailed(StringView) -> (Cidr, Bool) raise RoutingError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror RoutingError {
+  MissingPrefixLength(String)
+  InvalidPrefixLength(Int32)
+  Address(@packet.PacketError)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Cidr {
+  network : @packet.IpAddr
+  prefix_len : Int32
+}
+pub fn Cidr::contains_cidr(Self, Self) -> Bool
+pub fn Cidr::to_text(Self) -> String
+pub impl Show for Cidr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RouteOverlapFinding {
+  kind : RouteOverlapKind
+  wider_peer : String
+  wider_cidr : Cidr
+  narrower_peer : String
+  narrower_cidr : Cidr
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RouteOverlapKind {
+  ExactDuplicateConflict
+  RedundantSelfSubset
+  CrossPeerSubnetCarve
+}
+
+pub struct RoutingTable[V] {
+  // private fields
+}
+pub fn[V] RoutingTable::insert(Self[V], Cidr, V) -> Unit
+pub fn[V] RoutingTable::lookup(Self[V], @packet.IpAddr) -> V?
+pub fn[V] RoutingTable::new() -> Self[V]
+pub fn[V : Eq] RoutingTable::verify_source(Self[V], @packet.IpAddr, V) -> Bool
+
+// Type aliases
+
+// Traits
