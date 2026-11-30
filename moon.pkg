@@ -1,1 +1,9 @@
-// Root facade package for MoonWire.
+import {
+  "moonwire/moonwire/crypto",
+  "moonwire/moonwire/packet",
+  "moonwire/moonwire/replay",
+  "moonwire/moonwire/routing",
+  "moonwire/moonwire/config",
+  "moonwire/moonwire/protocol",
+  "moonwire/moonwire/pcap",
+}

@@ -21,3 +21,7 @@ keywords = [
 preferred_target = "wasm-gc"
 
 description = "Userspace Sans-IO WireGuard protocol engine, configuration auditor, and PCAP packet decryptor in pure MoonBit."
+
+import {
+  "moonbitlang/async@0.22.11",
+}

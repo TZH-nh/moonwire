@@ -1,0 +1,80 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/pcap"
+
+import {
+  "moonbitlang/core/debug",
+  "moonwire/moonwire/packet",
+}
+
+// Values
+pub fn build_ipv4_udp_pcap(Array[(UInt32, Int32, UInt32, Int32, UInt32, UInt32, Bytes)]) -> Bytes
+
+pub fn format_wireshark_keylog(BytesView, BytesView, Array[Bytes], preshared_key? : BytesView) -> String
+
+pub fn inspect_wireguard_pcap(BytesView, keylog? : KeyLog) -> CaptureAuditSummary raise PcapError
+
+pub fn parse_keylog(StringView) -> KeyLog raise PcapError
+
+pub fn parse_pcap_udp_frames(BytesView) -> Array[UdpCaptureFrame] raise PcapError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PcapError {
+  TruncatedGlobalHeader
+  UnsupportedMagic(UInt32)
+  TruncatedRecordHeader(offset~ : Int32)
+  TruncatedRecordPayload(offset~ : Int32)
+  InvalidKeylogLine(line~ : Int32, reason~ : String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CaptureAuditSummary {
+  total_udp_frames : Int32
+  wireguard_frames : Int32
+  initiations : Int32
+  responses : Int32
+  cookie_replies : Int32
+  transport_packets : Int32
+  decrypted_packets : Int32
+  records : Array[InspectedWireFrame]
+}
+pub fn CaptureAuditSummary::format_report(Self, max_records? : Int32) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InspectedWireFrame {
+  frame_no : Int32
+  src : String
+  dst : String
+  packet_kind : String
+  mac1_verified : Bool?
+  decrypted_ok : Bool
+  detail : String
+}
+
+#derive(Eq, @debug.Debug)
+pub struct KeyLog {
+  static_private_keys : Array[Bytes]
+  static_public_keys : Array[Bytes]
+  ephemeral_private_keys : Array[Bytes]
+  preshared_keys : Array[Bytes]
+  direct_traffic_keys : Map[UInt32, Bytes]
+  handshake_stage_keys : Map[(String, UInt32), (Bytes, Bytes)]
+}
+pub fn KeyLog::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UdpCaptureFrame {
+  frame_no : Int32
+  ts_sec : UInt32
+  ts_subsec : UInt32
+  src_ip : @packet.IpAddr
+  dst_ip : @packet.IpAddr
+  src_port : Int32
+  dst_port : Int32
+  udp_payload : Bytes
+}
+
+// Type aliases
+
+// Traits

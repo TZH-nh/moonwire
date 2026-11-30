@@ -1,17 +1,110 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonwire/moonwire"
 
+import {
+  "moonwire/moonwire/config",
+  "moonwire/moonwire/crypto",
+  "moonwire/moonwire/packet",
+  "moonwire/moonwire/pcap",
+  "moonwire/moonwire/protocol",
+  "moonwire/moonwire/replay",
+  "moonwire/moonwire/routing",
+}
+
 // Values
 pub const WG_CONSTRUCTION : String = "Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s"
 
 pub const WG_IDENTIFIER : String = "WireGuard v1 zx2c4 Jason@zx2c4.com"
 
+pub fn audit_wg_config(@config.WgConfig) -> @config.AuditReport
+
+pub fn blake2s(BytesView, out_len? : Int32, key? : BytesView) -> Bytes raise @crypto.CryptoError
+
+pub fn blake2s_256(BytesView) -> Bytes
+
+pub fn build_ipv4_icmp_echo(UInt32, UInt32, Int32, Int32, BytesView, is_reply? : Bool) -> Bytes
+
+pub fn build_ipv4_udp_pcap(Array[(UInt32, Int32, UInt32, Int32, UInt32, UInt32, Bytes)]) -> Bytes
+
+pub fn chacha20_poly1305_open(BytesView, BytesView, BytesView, BytesView) -> Bytes raise @crypto.CryptoError
+
+pub fn chacha20_poly1305_seal(BytesView, BytesView, BytesView, BytesView) -> Bytes raise @crypto.CryptoError
+
+pub fn describe_inner_ip(BytesView) -> String
+
+pub fn format_wireshark_keylog(BytesView, BytesView, Array[Bytes], preshared_key? : BytesView) -> String
+
+pub fn from_base64(StringView) -> Bytes raise @crypto.CryptoError
+
+pub fn from_hex(StringView) -> Bytes raise @crypto.CryptoError
+
+pub fn inspect_and_trim_inner_ip(BytesView) -> @packet.InnerIpInfo raise @packet.PacketError
+
+pub fn inspect_wireguard_pcap(BytesView, keylog? : @pcap.KeyLog) -> @pcap.CaptureAuditSummary raise @pcap.PcapError
+
+pub fn parse_cidr(StringView) -> @routing.Cidr raise @routing.RoutingError
+
+pub fn parse_ip_addr(StringView) -> @packet.IpAddr raise @packet.PacketError
+
+pub fn parse_keylog(StringView) -> @pcap.KeyLog raise @pcap.PcapError
+
+pub fn parse_wg_config(StringView) -> @config.WgConfig raise @config.ConfigError
+
+pub fn parse_wire_packet(BytesView, strict_reserved? : Bool) -> @packet.WirePacket raise @packet.PacketError
+
+pub fn to_base64(BytesView) -> String
+
+pub fn to_hex(BytesView) -> String
+
 pub fn version() -> String
+
+pub fn x25519_dh(BytesView, BytesView) -> Bytes raise @crypto.CryptoError
+
+pub fn x25519_public_key(BytesView) -> Bytes raise @crypto.CryptoError
+
+pub fn xchacha20_poly1305_open(BytesView, BytesView, BytesView, BytesView) -> Bytes raise @crypto.CryptoError
+
+pub fn xchacha20_poly1305_seal(BytesView, BytesView, BytesView, BytesView) -> Bytes raise @crypto.CryptoError
 
 // Errors
 
 // Types and methods
 
 // Type aliases
+pub using @config {type AuditReport}
+
+pub using @pcap {type CaptureAuditSummary}
+
+pub using @routing {type Cidr}
+
+pub using @packet {type CookieReply}
+
+pub using @protocol {type CookieValidator}
+
+pub using @protocol {type Device}
+
+pub using @packet {type HandshakeInitiation}
+
+pub using @packet {type HandshakeResponse}
+
+pub using @packet {type IpAddr}
+
+pub using @pcap {type KeyLog}
+
+pub using @protocol {type PeerTunnel}
+
+pub using @replay {type ReplayWindow}
+
+pub using @routing {type RoutingTable}
+
+pub using @protocol {type Tai64n}
+
+pub using @packet {type TransportData}
+
+pub using @protocol {type TunnelAction}
+
+pub using @config {type WgConfig}
+
+pub using @packet {type WirePacket}
 
 // Traits

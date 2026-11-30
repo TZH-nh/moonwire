@@ -1,5 +1,18 @@
 import {
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/io",
+  "moonbitlang/async/socket",
+  "moonbitlang/core/env",
   "moonwire/moonwire" @lib,
+  "moonwire/moonwire/config",
+  "moonwire/moonwire/crypto",
+  "moonwire/moonwire/packet",
+  "moonwire/moonwire/pcap",
+  "moonwire/moonwire/protocol",
+  "moonwire/moonwire/routing",
 }
+
+supported_targets = "native"
 
 pkgtype(kind: "executable")

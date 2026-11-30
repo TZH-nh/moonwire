@@ -103,7 +103,7 @@ pub fn AuditReport::format_text(self : AuditReport) -> String {
 
 ///|
 fn is_ws(c : UInt16) -> Bool {
-  c == ' ' || c == '\t' || c == '\r'
+  c == ' ' || c == '\t' || c == '\r' || c == 0xfeff
 }
 
 ///|
