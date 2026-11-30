@@ -11,6 +11,7 @@
 /.moon/
 /.git/
 /.github/
+/submission-proposal.md
 *.exe
 *.obj
 *.pdb
