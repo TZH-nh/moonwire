@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonwire/moonwire/crypto"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn blake2s(BytesView, out_len? : Int32, key? : BytesView) -> Bytes raise CryptoError
+
+pub fn blake2s_256(BytesView) -> Bytes
+
+pub fn blake2s_256_pair(BytesView, BytesView) -> Bytes
+
+pub fn chacha20_poly1305_open(BytesView, BytesView, BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn chacha20_poly1305_seal(BytesView, BytesView, BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn chacha20_xor(BytesView, UInt32, BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn clamp_x25519_private_key(BytesView) -> Bytes raise CryptoError
+
+pub fn concat2(BytesView, BytesView) -> Bytes
+
+pub fn ct_eq(BytesView, BytesView) -> Bool
+
+pub fn ct_is_zero(BytesView) -> Bool
+
+pub fn from_base64(StringView) -> Bytes raise CryptoError
+
+pub fn from_hex(StringView) -> Bytes raise CryptoError
+
+pub fn hchacha20(BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn hmac_blake2s(BytesView, BytesView) -> Bytes
+
+pub fn kdf1(BytesView, BytesView) -> Bytes
+
+pub fn kdf2(BytesView, BytesView) -> (Bytes, Bytes)
+
+pub fn kdf3(BytesView, BytesView) -> (Bytes, Bytes, Bytes)
+
+pub fn poly1305_mac(BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn read_u32_le(BytesView, Int32) -> UInt32
+
+pub fn read_u64_le(BytesView, Int32) -> UInt64
+
+pub fn siphash24(BytesView, BytesView) -> UInt64 raise CryptoError
+
+pub fn to_base64(BytesView) -> String
+
+pub fn to_hex(BytesView) -> String
+
+pub fn wg_aead_open(BytesView, UInt64, BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn wg_aead_seal(BytesView, UInt64, BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn wg_mac(BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn write_u32_le(FixedArray[Byte], Int32, UInt32) -> Unit
+
+pub fn write_u64_le(FixedArray[Byte], Int32, UInt64) -> Unit
+
+pub fn x25519_dh(BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn x25519_public_key(BytesView) -> Bytes raise CryptoError
+
+pub fn x25519_raw(BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn xchacha20_poly1305_open(BytesView, BytesView, BytesView, BytesView) -> Bytes raise CryptoError
+
+pub fn xchacha20_poly1305_seal(BytesView, BytesView, BytesView, BytesView) -> Bytes raise CryptoError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CryptoError {
+  InvalidKeyLength(expected~ : Int32, actual~ : Int32)
+  InvalidNonceLength(expected~ : Int32, actual~ : Int32)
+  InvalidOutputLength(actual~ : Int32)
+  AuthenticationFailed
+  LowOrderPoint
+  InvalidHex(String)
+  InvalidBase64(String)
+}
+
+// Types and methods
+pub struct Blake2s {
+  // private fields
+}
+pub fn Blake2s::finalize(Self) -> Bytes
+pub fn Blake2s::new(out_len? : Int32, key? : BytesView) -> Self raise CryptoError
+pub fn Blake2s::update(Self, BytesView) -> Unit
+
+// Type aliases
+
+// Traits
